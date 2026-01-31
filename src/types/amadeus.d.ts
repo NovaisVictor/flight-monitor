@@ -17,6 +17,7 @@ declare module 'amadeus' {
   }
 
   interface FlightOffer {
+    id: string
     price: {
       total: string
       currency: string
@@ -37,11 +38,54 @@ declare module 'amadeus' {
     data: FlightOffer[]
   }
 
+  interface FlightDatesParams {
+    origin: string
+    destination: string
+  }
+
+  interface FlightDateOffer {
+    departureDate: string
+    returnDate: string
+    price: {
+      total: string
+    }
+  }
+
+  interface FlightDatesResponse {
+    data: FlightDateOffer[]
+  }
+
+  interface FlightDestinationsParams {
+    origin: string
+    maxPrice?: number
+    departureDate?: string
+    duration?: string
+  }
+
+  interface FlightDestinationOffer {
+    destination: string
+    departureDate: string
+    returnDate: string
+    price: {
+      total: string
+    }
+  }
+
+  interface FlightDestinationsResponse {
+    data: FlightDestinationOffer[]
+  }
+
   class Amadeus {
     constructor(config: AmadeusConfig)
     shopping: {
       flightOffersSearch: {
         get(params: FlightOffersSearchParams): Promise<FlightOffersResponse>
+      }
+      flightDates: {
+        get(params: FlightDatesParams): Promise<FlightDatesResponse>
+      }
+      flightDestinations: {
+        get(params: FlightDestinationsParams): Promise<FlightDestinationsResponse>
       }
     }
   }

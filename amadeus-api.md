@@ -308,24 +308,3 @@ export async function flightOffersSearch(
 **Solução**: Usar para descoberta e depois confirmar com `Flight Offers Search`.
 
 ---
-
-## Recomendação Final
-
-### Para o Flight Monitor
-
-1. **Manter `Flight Offers Search`** como fonte principal de dados precisos
-
-2. **Adicionar `Flight Cheapest Date`** para:
-   - Reduzir requisições drasticamente
-   - Encontrar automaticamente as melhores datas
-   - Não precisar definir datas manualmente
-
-3. **Considerar `Flight Inspiration`** se quiser:
-   - Descobrir destinos que não pensou
-   - Alertar "Ei, Lisboa está barata hoje!"
-
-### Próximo Passo
-
-Implementar `Flight Cheapest Date Search` para substituir o loop de datas atual. Isso reduz de 90 para ~20 requisições mantendo a mesma cobertura.
-
-Quer que eu implemente essa otimização?
